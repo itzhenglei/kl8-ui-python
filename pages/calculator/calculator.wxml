@@ -1,0 +1,54 @@
+<!--pages/calculator/calculator.wxml-->
+<view class="page-container">
+  <!-- 顶部标题 -->
+  <view class="header-section">
+    <text class="page-title">快乐8 奖金计算器</text>
+  </view>
+
+  <!-- 玩法选择 -->
+  <view class="bet-type-section">
+    <view class="bet-type-btn {{betType==='r2'?'active':''}}" data-type="r2" bindtap="changeBetType">任二</view>
+    <view class="bet-type-btn {{betType==='r3'?'active':''}}" data-type="r3" bindtap="changeBetType">任三</view>
+    <view class="bet-type-btn {{betType==='r4'?'active':''}}" data-type="r4" bindtap="changeBetType">任四</view>
+  </view>
+
+  <!-- 选号区域 -->
+  <view class="number-section">
+    <text class="section-label">选择号码（选{{getMaxSelect(betType)}}个）</text>
+    <view class="number-grid">
+      <view class="number-btn {{selectedNumbers.indexOf(num)>=0?'selected':''}}" wx:for="{{numbers}}" wx:for-index="idx" wx:key="idx" data-number="{{item}}" bindtap="selectNumber">
+        <text class="number-text">{{item<10?'0'+item:item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已选号码 -->
+  <view class="selected-section" wx:if="{{selectedNumbers.length>0}}">
+    <text class="section-label">已选号码</text>
+    <view class="selected-list">
+      <view class="selected-item" wx:for="{{selectedNumbers}}" wx:key="*this">
+        <text class="selected-num">{{item<10?'0'+item:item}}</text>
+      </view>
+    </view>
+    <view class="clear-btn" bindtap="clearNumbers">清空</view>
+  </view>
+
+  <!-- 倍数选择 -->
+  <view class="multiple-section">
+    <text class="section-label">倍数</text>
+    <view class="multiple-ctrl">
+      <view class="ctrl-btn" data-type="sub" bindtap="changeMultiple">-</view>
+      <text class="multiple-value">{{betMultiples}}</text>
+      <view class="ctrl-btn" data-type="add" bindtap="changeMultiple">+</view>
+    </view>
+  </view>
+
+  <!-- 奖金显示 -->
+  <view class="prize-section" wx:if="{{prize>0}}">
+    <text class="prize-label">预计奖金</text>
+    <text class="prize-value">¥{{prize}}</text>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="footer-placeholder"></view>
+</view>
