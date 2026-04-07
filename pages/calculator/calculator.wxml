@@ -1,0 +1,117 @@
+<!--pages/calculator/calculator.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">快乐8 奖金计算器</text>
+  </view>
+
+  <!-- 选择玩法 -->
+  <view class="section">
+    <text class="section-title">选择玩法</text>
+    <view class="type-grid">
+      <view class="type-item {{currentIndex===index?'active':''}}" wx:for="{{types}}" wx:for-index="index" wx:key="*this" bindtap="selectType" data-index="{{index}}">
+        <text class="type-text">选{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 投注方式选择 -->
+  <view class="section">
+    <text class="section-title">投注方式</text>
+    <view class="bet-type-toggle">
+      <view class="bet-type-item {{betType===0?'active':''}}" bindtap="switchBetType" data-type="0">
+        <text class="bet-type-text">普通投注</text>
+      </view>
+      <view class="bet-type-item {{betType===1?'active':''}}" bindtap="switchBetType" data-type="1">
+        <text class="bet-type-text">胆拖投注</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 普通投注输入区域 -->
+  <view class="section input-section" wx:if="{{betType===0}}">
+    <view class="input-row">
+      <view class="input-left">
+        <text class="input-label">我的投注</text>
+        <view class="bet-selector" bindtap="chooseBetCount">
+          <text class="bet-value">{{betCount}}个</text>
+          <text class="bet-arrow">▼</text>
+        </view>
+      </view>
+      <view class="input-divider"></view>
+      <view class="input-right">
+        <text class="input-label">我的命中</text>
+        <view class="hit-selector">
+          <view class="hit-btn" bindtap="subHit">-</view>
+          <text class="hit-value">{{hitCount}}</text>
+          <view class="hit-btn" bindtap="addHit">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 胆拖投注输入区域 -->
+  <view class="section input-section" wx:if="{{betType===1}}">
+    <view class="input-row">
+      <view class="input-left">
+        <text class="input-label">胆码个数</text>
+        <view class="bet-selector" bindtap="chooseDanCount">
+          <text class="bet-value">{{danCount}}个</text>
+          <text class="bet-arrow">▼</text>
+        </view>
+      </view>
+      <view class="input-divider"></view>
+      <view class="input-right">
+        <text class="input-label">拖码个数</text>
+        <text class="tuo-value">{{tuoCount}}个</text>
+      </view>
+    </view>
+    
+    <view class="dantuo-divider"></view>
+    
+    <view class="input-row">
+      <view class="input-left">
+        <text class="input-label">胆码命中</text>
+        <view class="hit-selector">
+          <view class="hit-btn" bindtap="subDanHit">-</view>
+          <text class="hit-value">{{danHitCount}}</text>
+          <view class="hit-btn" bindtap="addDanHit">+</view>
+        </view>
+      </view>
+      <view class="input-divider"></view>
+      <view class="input-right">
+        <text class="input-label">拖码命中</text>
+        <view class="hit-selector">
+          <view class="hit-btn" bindtap="subTuoHit">-</view>
+          <text class="hit-value">{{tuoHitCount}}</text>
+          <view class="hit-btn" bindtap="addTuoHit">+</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-calculate" bindtap="calcPrize">
+    <text class="btn-text">计算奖金</text>
+  </view>
+
+  <view class="result-card" wx:if="{{showResult}}">
+    <view class="result-header">
+      <text class="result-label">您的中奖金额（税前）是：</text>
+    </view>
+    <view class="result-body">
+      <text class="result-value">¥{{prize}}</text>
+      <text class="result-unit">元</text>
+    </view>
+    <view class="result-footer">
+      <text class="result-note">{{resultNote}}</text>
+    </view>
+  </view>
+
+  <view class="footer-placeholder"></view>
+</view>
+
+<view class="footer">
+  <view class="footer-btn" bindtap="goHome">
+    <text class="footer-icon">🏠</text>
+    <text class="footer-text">返回首页</text>
+  </view>
+</view>

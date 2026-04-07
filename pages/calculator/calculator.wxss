@@ -1,0 +1,292 @@
+/* pages/calculator/calculator.wxss */
+page {
+  background: linear-gradient(180deg, #FFF5F5 0%, #FFEBEB 100%);
+  min-height: 100vh;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+/* 头部标题 */
+.header {
+  padding: 16rpx 0 24rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #D32F2F;
+}
+
+/* 区块 */
+.section {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 25rpx;
+  color: #999;
+  margin-bottom: 18rpx;
+  display: block;
+}
+
+/* 玩法选择 */
+.type-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.type-item {
+  width: calc((100% - 40rpx) / 5);
+  height: 70rpx;
+  background: #F5F5F5;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.type-item.active {
+  background: #D32F2F;
+  border-color: #D32F2F;
+}
+
+.type-text {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: #666;
+}
+
+.type-item.active .type-text {
+  color: #fff;
+}
+
+/* 输入区域 */
+.input-section {
+  padding: 6rpx !important;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  height: 105rpx;
+}
+
+.input-left, .input-right {
+  flex: 1;
+  padding: 18rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-divider {
+  width: 1rpx;
+  height: 68rpx;
+  background: #E8E8E8;
+}
+
+.input-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 6rpx;
+}
+
+.bet-selector {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.bet-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #D32F2F;
+}
+
+.bet-arrow {
+  font-size: 18rpx;
+  color: #999;
+}
+
+/* 命中选择器 */
+.hit-selector {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.hit-btn {
+  width: 56rpx;
+  height: 56rpx;
+  background: #F5F5F5;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #666;
+}
+
+.hit-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #D32F2F;
+  min-width: 40rpx;
+  text-align: center;
+}
+
+/* 投注方式选择 */
+.bet-type-toggle {
+  display: flex;
+  gap: 14rpx;
+}
+
+.bet-type-item {
+  flex: 1;
+  height: 70rpx;
+  background: #F5F5F5;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.bet-type-item.active {
+  background: #D32F2F;
+  border-color: #D32F2F;
+}
+
+.bet-type-text {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: #666;
+}
+
+.bet-type-item.active .bet-type-text {
+  color: #fff;
+}
+
+/* 胆拖样式 */
+.dantuo-divider {
+  height: 1rpx;
+  background: #E8E8E8;
+  margin: 14rpx 20rpx;
+}
+
+.tuo-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 计算按钮 */
+.btn-calculate {
+  background: linear-gradient(135deg, #D32F2F 0%, #C62828 100%);
+  border-radius: 14rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(211, 47, 47, 0.3);
+  margin: 22rpx 0;
+}
+
+.btn-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 4rpx;
+}
+
+/* 结果卡片 */
+.result-card {
+  background: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%);
+  border-radius: 14rpx;
+  padding: 34rpx 26rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 22rpx rgba(211, 47, 47, 0.25);
+}
+
+.result-header {
+  margin-bottom: 10rpx;
+}
+
+.result-label {
+  font-size: 25rpx;
+  color: rgba(255,255,255,0.75);
+}
+
+.result-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6rpx;
+  margin-bottom: 10rpx;
+}
+
+.result-value {
+  font-size: 62rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.result-unit {
+  font-size: 30rpx;
+  color: rgba(255,255,255,0.9);
+}
+
+.result-footer {
+  padding-top: 10rpx;
+  border-top: 1rpx solid rgba(255,255,255,0.15);
+}
+
+.result-note {
+  font-size: 26rpx;
+  color: #fff;
+}
+
+/* 底部占位 */
+.footer-placeholder {
+  height: 130rpx;
+}
+
+/* 底部导航 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 16rpx 20rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.footer-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  background: linear-gradient(135deg, #D32F2F 0%, #C62828 100%);
+  color: #fff;
+  padding: 22rpx;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.footer-icon {
+  font-size: 30rpx;
+}

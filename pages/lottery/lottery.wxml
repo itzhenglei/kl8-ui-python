@@ -1,0 +1,85 @@
+<!--pages/lottery/lottery.wxml-->
+<view class="page-container">
+  <!-- 顶部标题卡片 -->
+  <view class="header-card">
+    <view class="header-title">
+      <text class="title-text">数据统计分析</text>
+      <text class="title-desc">期号历史数据查询</text>
+    </view>
+    <view class="header-icon">
+      <text class="icon-chart">📊</text>
+    </view>
+  </view>
+
+  <!-- 数据筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item {{currentFilter === 'all' ? 'active' : ''}}" bindtap="onFilterTap" data-filter="all">
+      <text class="filter-text">全部期数</text>
+    </view>
+    <view class="filter-divider">|</view>
+    <view class="filter-item {{currentFilter === 'open' ? 'active' : ''}}" bindtap="onFilterTap" data-filter="open">
+      <text class="filter-text">已开奖</text>
+    </view>
+    <view class="filter-divider">|</view>
+    <view class="filter-item {{currentFilter === 'pending' ? 'active' : ''}}" bindtap="onFilterTap" data-filter="pending">
+      <text class="filter-text">待开奖</text>
+    </view>
+  </view>
+
+  <!-- 期数列表 -->
+  <scroll-view class="periods-list" scroll-y refresher-enabled="{{true}}" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh" refresher-background="#F5F9F6">
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{loading && periods.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">数据加载中...</text>
+    </view>
+
+    <!-- 期数列表 -->
+    <view class="period-item" wx:for="{{periods}}" wx:key="id" bindtap="onPeriodTap" data-period="{{item}}">
+      <view class="period-main">
+        <view class="period-info">
+          <view class="period-number-box">
+            <text class="period-number">{{item.periodNumber}}</text>
+          </view>
+          <text class="period-date">{{item.periodDate}}</text>
+        </view>
+        <view class="period-stats">
+          <view class="stat-badge status-{{item.status}}">
+            <text class="stat-text">{{item.statusText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="period-preview">
+        <view class="preview-numbers" wx:if="{{item.status === 'open'}}">
+          <view class="preview-number open" wx:for="{{item.previewNumbers}}" wx:for-item="num" wx:key="*this">
+            <text class="number-text">{{num < 10 ? '0' + num : num}}</text>
+          </view>
+        </view>
+        <view class="preview-numbers" wx:if="{{item.status === 'pending'}}">
+          <text class="pending-text">待开奖</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{periods.length === 0 && !loading}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无数据</text>
+      <text class="empty-desc">下拉刷新或稍后再试</text>
+      <button class="btn-retry" bindtap="onRefresh">重新加载</button>
+    </view>
+  </scroll-view>
+
+  <!-- 底部工具栏 -->
+  <view class="footer">
+    <button class="btn-refresh" bindtap="onRefresh">
+      <text class="btn-icon">🔄</text>
+      <text class="btn-text">刷新数据</text>
+    </button>
+    <button class="btn-share" bindtap="onShare">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">分享</text>
+    </button>
+  </view>
+</view>

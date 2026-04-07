@@ -1,0 +1,164 @@
+<!--pages/detail/detail.wxml-->
+<scroll-view class="page-container" scroll-y refresher-enabled="{{true}}" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh" refresher-background="#F5F9F6">
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading && !periodNumber}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">数据加载中...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-state" wx:if="{{error && !loading}}">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">加载失败</text>
+    <text class="error-desc">{{errorMessage || '请检查网络连接后重试'}}</text>
+    <button class="btn-retry" bindtap="loadPeriodDetail">重新加载</button>
+  </view>
+
+  <!-- 正常内容 -->
+  <block wx:if="{{!loading && !error}}">
+    <!-- 顶部期数卡片 -->
+    <view class="period-header-card">
+      <view class="period-info">
+        <text class="period-number">开奖号码查询</text>
+        <text class="period-date">{{periodDate}}</text>
+      </view>
+      <view class="period-status status-{{periodStatus === '已开奖' ? 'open' : 'pending'}}">
+        <text class="status-text">{{periodStatus}}</text>
+      </view>
+    </view>
+
+    <!-- 开奖号码展示区 -->
+    <view class="lottery-display-section">
+      <!-- 第一行：开奖号码红球 / 待开奖 -->
+      <view class="lottery-balls-row" wx:if="{{lotteryBalls.length > 0}}">
+        <view class="lottery-ball" wx:for="{{lotteryBalls}}" wx:key="*this">
+          <text class="lottery-ball-num">{{item}}</text>
+        </view>
+      </view>
+      <view class="lottery-pending-row" wx:else>
+        <text class="lottery-pending-text">待开奖</text>
+        <text class="lottery-pending-tip">每日21:30更新</text>
+      </view>
+
+      <!-- 第二行：开机号码 -->
+      <view class="special-number-row">
+        <text class="special-tag">开</text>
+        <view class="special-number-list">
+          <text class="special-number {{item.isHit?'hit':''}}" wx:for="{{kaijiNumbers}}" wx:key="number">{{item.number}}</text>
+        </view>
+      </view>
+
+      <!-- 第三行：试机号码 + 金码 -->
+      <view class="special-number-row">
+        <text class="special-tag test">试</text>
+        <view class="special-number-list" wx:if="{{shijiNumbers.length > 0}}">
+          <text class="special-number {{item.isHit?'hit':''}}" wx:for="{{shijiNumbers}}" wx:key="number">{{item.number}}</text>
+          <view class="jinma-wrapper" wx:if="{{jinmaNumber}}">
+            <text class="jinma-badge">金</text>
+            <text class="jinma-number">{{jinmaNumber}}</text>
+          </view>
+        </view>
+        <text class="pending-tip" wx:else>每日17:00点更新</text>
+      </view>
+
+      <!-- 第四行：关注码 + 对应码 -->
+      <view class="special-number-row">
+        <text class="special-tag focus">关</text>
+        <view class="special-number-list" wx:if="{{guanzhuNumbers.length > 0}}">
+          <text class="special-number {{item.isHit?'hit':''}}" wx:for="{{guanzhuNumbers}}" wx:key="number">{{item.number}}</text>
+          <view class="duiying-split" wx:if="{{duiyingNumbers.length > 0}}"></view>
+          <text class="duiying-tag" wx:if="{{duiyingNumbers.length > 0}}">对</text>
+          <text class="duiying-number {{item.isHit?'hit':''}}" wx:for="{{duiyingNumbers}}" wx:for-item="dItem" wx:key="number">{{dItem.number}}</text>
+        </view>
+        <text class="pending-tip" wx:else>每日17:00点更新</text>
+      </view>
+    </view>
+
+    <!-- 核心数据卡片 -->
+    <view class="core-stats-card">
+      <view class="core-stat-item">
+        <text class="core-stat-label">开&试&关&对&金(去重)</text>
+        <text class="core-stat-value">{{recommendCount}}</text>
+      </view>
+      <view class="core-stat-divider"></view>
+      <view class="core-stat-item highlight">
+        <text class="core-stat-label">开&试&关&对&金(去重命中)</text>
+        <text class="core-stat-value">{{hitCount}}</text>
+      </view>
+    </view>
+
+    <!-- 开&试&关&对&金 去重号码展示 -->
+    <view class="special-unique-section">
+      <view class="section-header">
+        <text class="section-title">开&试&关&对&金(去重详情)</text>
+        <text class="section-count">{{specialUniqueNumbers.length}}个</text>
+      </view>
+      <view class="special-unique-list">
+        <view class="special-unique-item {{item.isHit?'hit':''}}" wx:for="{{specialUniqueNumbers}}" wx:key="number">
+          <text class="special-unique-num">{{item.number}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门号码 -->
+    <view class="hot-section">
+      <view class="section-header">
+        <text class="section-title">开&试&关&对&金(重复≥2次)</text>
+        <text class="section-count">{{hotNumbers.length}}个，命中{{hotHitCount}}个</text>
+      </view>
+      <view class="hot-numbers">
+        <view class="hot-number-item {{item.is_hit ? 'is-hit' : ''}}" wx:for="{{hotNumbers}}" wx:key="number">
+          <text class="hot-number-value">{{item.number}}</text>
+          <text class="hot-number-count">{{item.count}}次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 折叠面板：详细统计 -->
+    <view class="collapse-section">
+      <view class="collapse-header" bindtap="toggleStats">
+        <text class="collapse-title">查看详细统计数据</text>
+        <text class="collapse-icon {{showStats ? 'expanded' : ''}}">▼</text>
+      </view>
+      <view class="collapse-content {{showStats ? 'show' : ''}}">
+        <view class="stats-section">
+          <view class="stat-row">
+            <text class="stat-label">开机号命中</text>
+            <text class="stat-value">{{machineHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">试机号命中</text>
+            <text class="stat-value">{{testHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">金码命中</text>
+            <text class="stat-value">{{goldHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">关注码命中</text>
+            <text class="stat-value">{{focusHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">对应码命中</text>
+            <text class="stat-value">{{correspondHitCount}}个</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 底部占位 -->
+  <view class="footer-placeholder"></view>
+</scroll-view>
+
+<!-- 底部工具栏 -->
+<view class="footer">
+  <button class="btn-refresh" bindtap="onRefresh">
+    <text class="btn-icon">🔄</text>
+    <text class="btn-text">刷新</text>
+  </button>
+  <button class="btn-share" bindtap="onShare">
+    <text class="btn-icon">📤</text>
+    <text class="btn-text">分享</text>
+  </button>
+</view>

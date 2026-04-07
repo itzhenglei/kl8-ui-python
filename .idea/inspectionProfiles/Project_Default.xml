@@ -1,0 +1,103 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyBroadExceptionInspection" enabled="false" level="WEAK WARNING" enabled_by_default="false" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="false" level="WARNING" enabled_by_default="false">
+      <option name="ignoredPackages">
+        <list>
+          <option value="apipkg" />
+          <option value="app" />
+          <option value="atomicwrites" />
+          <option value="chardet" />
+          <option value="importlib-metadata" />
+          <option value="loguru" />
+          <option value="more-itertools" />
+          <option value="progress" />
+          <option value="pycryptodome" />
+          <option value="pyecharts" />
+          <option value="selenium" />
+          <option value="urllib3" />
+          <option value="requests" />
+          <option value="uiautomator2" />
+          <option value="adbutils" />
+          <option value="apkutils2" />
+          <option value="facebook-wda" />
+          <option value="weditor" />
+          <option value="airtest" />
+          <option value="retry" />
+          <option value="six" />
+          <option value="whichcraft" />
+          <option value="cached-property" />
+          <option value="logzero" />
+          <option value="deprecated" />
+          <option value="colorlog" />
+          <option value="pillow" />
+          <option value="lxml" />
+          <option value="packaging" />
+          <option value="pywin32" />
+          <option value="tzdata" />
+          <option value="python-dateutil" />
+          <option value="pytz" />
+          <option value="pytest" />
+          <option value="pytest-xdist" />
+          <option value="pytest-sugar" />
+          <option value="pytest-rerunfailures" />
+          <option value="pytest-ordering" />
+          <option value="pytest-repeat" />
+          <option value="pytest-forked" />
+          <option value="pytest-assume" />
+          <option value="pytest-timeout" />
+          <option value="allure-pytest" />
+          <option value="allure-python-commons" />
+          <option value="ultralytics" />
+          <option value="numpy" />
+          <option value="pandas" />
+          <option value="pycparser" />
+          <option value="cryptography" />
+          <option value="paramiko" />
+          <option value="future" />
+          <option value="prettytable" />
+          <option value="jsonpath" />
+          <option value="sshtunnel" />
+          <option value="pymongo" />
+          <option value="python-jenkins" />
+          <option value="Appium-Python-Client" />
+          <option value="certifi" />
+          <option value="simplejson" />
+          <option value="PyYAML" />
+          <option value="xmltodict" />
+          <option value="termcolor" />
+          <option value="Jinja2" />
+          <option value="MarkupSafe" />
+          <option value="bcrypt" />
+          <option value="PyNaCl" />
+          <option value="cffi" />
+          <option value="psutil" />
+          <option value="attrs" />
+          <option value="decorator" />
+          <option value="wrapt" />
+          <option value="deprecation" />
+          <option value="multi-key-dict" />
+          <option value="execnet" />
+          <option value="pluggy" />
+          <option value="opencv-python" />
+          <option value="idna" />
+          <option value="cigam" />
+          <option value="pyelftools" />
+          <option value="PyHamcrest" />
+          <option value="tornado" />
+          <option value="zipp" />
+          <option value="pyparsing" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyTypeCheckerInspection" enabled="false" level="WARNING" enabled_by_default="false" />
+    <inspection_tool class="PyUnresolvedReferencesInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredIdentifiers">
+        <list>
+          <option value="wda_project_path" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

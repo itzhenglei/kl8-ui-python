@@ -1,0 +1,41 @@
+<!--pages/index/index.wxml-->
+<view class="page-container">
+  <!-- 顶部标题区 -->
+  <view class="header-section">
+    <text class="main-title">快乐8 开奖查询</text>
+    <text class="sub-title">实时开奖 · 历史数据 · 走势分析</text>
+  </view>
+
+  <!-- 功能卡片网格 -->
+  <view class="card-grid">
+    <view class="card-item primary" bindtap="goToLottery">
+      <view class="card-icon">🏆</view>
+      <view class="card-title">开奖查询</view>
+      <view class="card-desc">查看最新开奖结果</view>
+    </view>
+    
+    <view class="card-item" bindtap="goToCalculator">
+      <view class="card-icon">🧮</view>
+      <view class="card-title">奖金计算器</view>
+      <view class="card-desc">计算中奖金额</view>
+    </view>
+    
+    <view class="card-item">
+      <view class="card-icon">📊</view>
+      <view class="card-title">数据统计</view>
+      <view class="card-desc">历史数据分析</view>
+    </view>
+    
+    <view class="card-item">
+      <view class="card-icon">📈</view>
+      <view class="card-title">走势图表</view>
+      <view class="card-desc">号码走势分析</view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tips">
+    <text class="tips-icon">⚠️</text>
+    <text class="tips-text">理性购彩，量力而行</text>
+  </view>
+</view>
